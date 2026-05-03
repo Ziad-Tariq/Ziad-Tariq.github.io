@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Ziad Tariq — Web Developer</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --accent: #111111;
+        --accent-soft: #f5f5f5;
+        --text: #111111;
+        --muted: #666666;
+        --border: #e5e5e5;
+        --bg: #ffffff;
+        --tag-bg: #f0f0f0;
+        --tag-text: #444444;
+        --card-hover: #fafafa;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(8px);
+        border-bottom: 1px solid var(--border);
+        padding: 0 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        z-index: 100;
+      }
+      .nav-logo {
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.3px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+      }
+      .nav-links a {
+        font-size: 14px;
+        color: var(--muted);
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      /* SECTIONS */
+      section {
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 5rem 2rem;
+      }
+      section + section {
+        padding-top: 0;
+      }
+
+      /* HERO */
+      .hero {
+        padding-top: 7rem;
+        padding-bottom: 5rem;
+      }
+      .hero-eyebrow {
+        display: inline-block;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 4px 14px;
+        margin-bottom: 1.5rem;
+      }
+      h1 {
+        font-size: clamp(36px, 6vw, 58px);
+        font-weight: 700;
+        letter-spacing: -1.5px;
+        line-height: 1.1;
+        margin-bottom: 1.25rem;
+      }
+      .hero-sub {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 520px;
+        margin-bottom: 2rem;
+      }
+      .hero-cta {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 22px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: opacity 0.2s;
+        cursor: pointer;
+      }
+      .btn-primary {
+        background: var(--text);
+        color: #fff;
+      }
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+      .btn:hover {
+        opacity: 0.8;
+      }
+
+      /* SECTION HEADING */
+      .section-header {
+        margin-bottom: 2.5rem;
+      }
+      .section-label {
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+      }
+
+      /* PROJECT CARDS */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.5rem;
+        transition: background 0.2s;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .card:hover {
+        background: var(--card-hover);
+      }
+      .card.featured {
+        border-color: #111;
+      }
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
+      .card-meta {
+      }
+      .card-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: #111;
+        color: #fff;
+        border-radius: 4px;
+        padding: 2px 8px;
+        margin-bottom: 6px;
+      }
+      .card-name {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.3px;
+      }
+      .card-type {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .card-link-btn {
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 12px;
+        white-space: nowrap;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+      .card-link-btn:hover {
+        border-color: #111;
+        color: #111;
+      }
+      .card-desc {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.65;
+      }
+      .card-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .tag {
+        font-size: 12px;
+        background: var(--tag-bg);
+        color: var(--tag-text);
+        border-radius: 6px;
+        padding: 3px 10px;
+      }
+      .tag-dark {
+        background: #111;
+        color: #fff;
+      }
+
+      /* SKILLS */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 12px;
+      }
+      .skill-card {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1.1rem 1.25rem;
+      }
+      .skill-cat {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .skill-list {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.7;
+      }
+
+      /* ABOUT */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        align-items: start;
+      }
+      .about-text {
+        font-size: 16px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+      .about-facts {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .fact {
+        border-left: 2px solid var(--border);
+        padding-left: 1rem;
+      }
+      .fact-label {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+      .fact-value {
+        font-size: 15px;
+        font-weight: 500;
+      }
+
+      /* CONTACT */
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+      .contact-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--border);
+        border-radius: 99px;
+        padding: 8px 18px;
+        font-size: 14px;
+        color: var(--text);
+        transition: border-color 0.2s;
+      }
+      .contact-chip:hover {
+        border-color: #111;
+      }
+
+      /* FOOTER */
+      footer {
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2rem;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* DIVIDER */
+      .divider {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 0 2rem;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 600px) {
+        nav {
+          padding: 0 1.25rem;
+        }
+        .nav-links {
+          gap: 1.25rem;
+        }
+        section {
+          padding: 4rem 1.25rem;
+        }
+        .hero {
+          padding-top: 5rem;
+        }
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAV -->
+    <nav>
+      <span class="nav-logo">Ziad Tariq</span>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="hero-eyebrow">Open to jobs &amp; freelance projects</span>
+      <h1>Web Developer<br />based in Pakistan</h1>
+      <p class="hero-sub">
+        I build websites and e-commerce stores using WordPress, Shopify, and
+        custom front-end development from setup to launch.
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-outline">Get in touch</a>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <p class="section-label">Work</p>
+        <h2>Projects</h2>
+      </div>
+      <div class="projects-grid">
+        <!-- M18 -->
+        <div class="card featured">
+          <div class="card-header">
+            <div class="card-meta">
+              <div class="card-badge">Featured</div>
+              <div class="card-name">M18 Rooftop Restaurant</div>
+              <div class="card-type">Restaurant — WordPress / WooCommerce</div>
+            </div>
+            <a
+              href="https://m18pakistan.com/"
+              target="_blank"
+              class="card-link-btn"
+              >Visit ↗</a
+            >
+          </div>
+          <p class="card-desc">
+            Full restaurant website for a rooftop venue in Sialkot. 150+
+            products uploaded with custom card layouts. Online ordering with
+            email and SMS notifications. Custom staff dashboard to accept/deny
+            orders and update status. Table reservation system.
+          </p>
+          <div class="card-tags">
+            <span class="tag tag-dark">Custom dashboard</span>
+            <span class="tag tag-dark">Order management</span>
+            <span class="tag">WordPress</span>
+            <span class="tag">WooCommerce</span>
+            <span class="tag">Custom CSS & JS</span>
+          </div>
+        </div>
+
+        <!-- IBH -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-meta">
+              <div class="card-name">IBH Apparel</div>
+              <div class="card-type">Fashion — Shopify</div>
+            </div>
+            <a
+              href="https://ibhapparel.com/"
+              target="_blank"
+              class="card-link-btn"
+              >Visit ↗</a
+            >
+          </div>
+          <p class="card-desc">
+            Shopify storefront for a Pakistani clothing brand. Product
+            categories include sherpa jackets, polar fleece, caps, and gym wear.
+            Wishlist functionality, sale badging, free shipping promotions, and
+            a summer 2026 launch collection.
+          </p>
+          <div class="card-tags">
+            <span class="tag">Shopify</span>
+            <span class="tag">E-commerce</span>
+            <span class="tag">Product catalogue</span>
+          </div>
+        </div>
+
+        <!-- Mufassa -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-meta">
+              <div class="card-name">Mufassa Motors</div>
+              <div class="card-type">Automotive — WordPress (UK client)</div>
+            </div>
+            <a
+              href="https://mufassamotors.co.uk/"
+              target="_blank"
+              class="card-link-btn"
+              >Visit ↗</a
+            >
+          </div>
+          <p class="card-desc">
+            Used car dealership website for a Manchester-based client. Live
+            vehicle inventory with specs, mileage, and pricing. Sold-out
+            archive, brand filtering, warranty plan section, and stats display.
+          </p>
+          <div class="card-tags">
+            <span class="tag">WordPress</span>
+            <span class="tag">Custom theme</span>
+            <span class="tag">Inventory</span>
+            <span class="tag">UK client</span>
+          </div>
+        </div>
+
+        <!-- Viprex -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-meta">
+              <div class="card-name">Viprex Wears</div>
+              <div class="card-type">Fashion — WordPress / WooCommerce</div>
+            </div>
+            <a
+              href="https://viprexwears.com/"
+              target="_blank"
+              class="card-link-btn"
+              >Visit ↗</a
+            >
+          </div>
+          <p class="card-desc">
+            WooCommerce store for a Pakistani streetwear brand selling hoodies,
+            jackets, and gym wear. Structured product taxonomy across brand
+            sub-lines, size guide, wishlist, and full cart functionality.
+          </p>
+          <div class="card-tags">
+            <span class="tag">WordPress</span>
+            <span class="tag">WooCommerce</span>
+            <span class="tag">Streetwear</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-header">
+        <p class="section-label">What I work with</p>
+        <h2>Skills &amp; experience</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <div class="skill-cat">CMS</div>
+          <div class="skill-list">WordPress<br />Shopify<br />Elementor</div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">E-commerce</div>
+          <div class="skill-list">
+            WooCommerce<br />Shopify stores<br />Plugin integration
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Custom front-end</div>
+          <div class="skill-list">
+            HTML5 &amp; CSS3<br />JavaScript<br />Responsive design
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">SEO</div>
+          <div class="skill-list">
+            Keyword research<br />On-page SEO<br />Meta optimisation
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Networking &amp; IT</div>
+          <div class="skill-list">
+            VoIP / FreePBX<br />DNS, VPN, Linux<br />VMware, AD &amp; Exchange
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Content writing</div>
+          <div class="skill-list">
+            Technical blogs<br />SEO copywriting<br />International clients
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Tools</div>
+          <div class="skill-list">
+            Git &amp; GitHub<br />cPanel<br />ClickUp
+          </div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-cat">Currently learning</div>
+          <div class="skill-list">Node.js<br />React</div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <p class="section-label">Background</p>
+        <h2>About me</h2>
+      </div>
+      <div class="about-grid">
+        <p class="about-text">
+          I'm a web developer from Sialkot, Pakistan with a background in
+          Software Engineering. I specialise in WordPress and Shopify — building
+          everything from restaurant ordering systems to fashion e-commerce
+          stores. Outside of web dev, I have hands-on experience in network
+          engineering (VoIP, Active Directory, VMware) and have written
+          technical content and SEO copy for international clients on Upwork.
+          I've worked with clients in Pakistan and the UK, and I'm currently
+          part of the team at Taabeer Marketing.
+        </p>
+        <div class="about-facts">
+          <div class="fact">
+            <div class="fact-label">Location</div>
+            <div class="fact-value">Sialkot, Pakistan</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Currently at</div>
+            <div class="fact-value">Taabeer Marketing</div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Education</div>
+            <div class="fact-value">
+              BS Software Engineering, University of Sialkot
+            </div>
+          </div>
+          <div class="fact">
+            <div class="fact-label">Availability</div>
+            <div class="fact-value">Open to jobs &amp; freelance projects</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-header">
+        <p class="section-label">Let's work together</p>
+        <h2>Contact</h2>
+      </div>
+      <div class="contact-row">
+        <a href="mailto:ziadtariq21@gmail.com" class="contact-chip">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <path d="m2 7 10 7 10-7" />
+          </svg>
+          ziadtariq21@gmail.com
+        </a>
+        <a
+          href="https://www.linkedin.com/in/muhammad-ziad-tariq-0a07591ab/"
+          target="_blank"
+          class="contact-chip"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"
+            />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          LinkedIn
+        </a>
+        <a href="tel:+923006145009" class="contact-chip">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.05 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+            />
+          </svg>
+          +92 300 6145009
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built by Muhammad Ziad Tariq &mdash; 2025</p>
+    </footer>
+  </body>
+</html>
